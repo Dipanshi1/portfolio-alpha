@@ -89,7 +89,7 @@ export function HowIWork() {
                         {stage.title}
                       </h3>
                       <span className="rounded-full border border-border bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-muted">
-                        {stage.duration}
+                        {stage.badge}
                       </span>
                     </div>
 
@@ -111,7 +111,7 @@ export function HowIWork() {
                     </ul>
 
                     <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-subtle">
-                      {stage.pricingHint}
+                      {stage.hint}
                     </p>
                   </div>
                 </motion.li>

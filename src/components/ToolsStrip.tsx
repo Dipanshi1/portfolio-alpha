@@ -26,22 +26,28 @@ export function ToolsStrip() {
             </div>
           </div>
 
-          <ul
-            className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5"
-            aria-label="Core technologies and tools"
-          >
-            {toolsData.items.map((tool) => (
-              <li
-                key={tool.name}
-                className="group rounded-xl border border-border/80 bg-white/[0.02] px-3.5 py-3 transition-colors duration-200 hover:border-border-strong hover:bg-white/[0.045]"
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {toolsData.groups.map((group) => (
+              <div
+                key={group.category}
+                className="rounded-2xl border border-border/80 bg-white/[0.02] p-4"
               >
-                <span className="block text-sm font-medium text-foreground/95">{tool.name}</span>
-                <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-wider text-subtle transition-colors group-hover:text-accent/90">
-                  {tool.category}
-                </span>
-              </li>
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                  {group.category}
+                </h3>
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={`${group.category} tools`}>
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-lg border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-medium text-foreground/92"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </motion.div>
       </div>
     </section>

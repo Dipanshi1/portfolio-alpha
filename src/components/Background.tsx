@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Award, Briefcase, GraduationCap, Trophy, ArrowUpRight } from 'lucide-react'
+import { Award, Briefcase, GraduationCap } from 'lucide-react'
 import { backgroundData } from '@/data/portfolioData'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -35,7 +35,7 @@ export function Background() {
 
         {/* Compact Asymmetric Grid */}
         <div className="mt-12 grid gap-5 lg:grid-cols-12">
-          {/* Experience */}
+          {/* Leadership & Project Experience */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -46,30 +46,25 @@ export function Background() {
             <div className="flex items-center gap-2.5 border-b border-border pb-4">
               <Briefcase className="h-4 w-4 text-accent" aria-hidden="true" />
               <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground">
-                Experience
+                Leadership & Experience
               </h3>
             </div>
 
             <ol className="mt-5 flex flex-col gap-5">
               {backgroundData.experience.map((item) => (
                 <li
-                  key={`${item.company}-${item.role}`}
+                  key={`${item.organization}-${item.role}`}
                   className="border-b border-border/70 pb-5 last:border-b-0 last:pb-0"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-base font-medium text-foreground">{item.role}</h4>
-                    <span className="font-mono text-[11px] text-subtle tabular-nums">
-                      {item.period}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs font-medium text-accent/90">{item.company}</p>
+                  <h4 className="text-base font-medium text-foreground">{item.role}</h4>
+                  <p className="mt-0.5 text-xs font-medium text-accent/90">{item.organization}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{item.impact}</p>
                 </li>
               ))}
             </ol>
           </motion.div>
 
-          {/* Right Stack: Education, Hackathons, Certificates */}
+          {/* Right Stack: Education & Training */}
           <div className="flex flex-col gap-5 lg:col-span-5">
             {/* Education */}
             <motion.div
@@ -95,13 +90,12 @@ export function Background() {
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs text-accent/90">{edu.institution}</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted">{edu.detail}</p>
                   </li>
                 ))}
               </ul>
             </motion.div>
 
-            {/* Hackathons */}
+            {/* Training & Foundations */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -110,64 +104,20 @@ export function Background() {
               className="glass-panel rounded-3xl p-6"
             >
               <div className="flex items-center gap-2.5 border-b border-border pb-3.5">
-                <Trophy className="h-4 w-4 text-accent" aria-hidden="true" />
+                <Award className="h-4 w-4 text-accent" aria-hidden="true" />
                 <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground">
-                  Hackathons & Recognition
+                  Training & Foundations
                 </h3>
               </div>
               <ul className="mt-4 flex flex-col gap-4">
-                {backgroundData.hackathons.map((hack) => (
+                {backgroundData.training.map((item) => (
                   <li
-                    key={hack.title}
+                    key={`${item.issuer}-${item.name}`}
                     className="border-b border-border/70 pb-3.5 last:border-b-0 last:pb-0"
                   >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h4 className="text-sm font-medium text-foreground">{hack.title}</h4>
-                      <span className="font-mono text-[11px] text-subtle tabular-nums">
-                        {hack.year}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs font-medium text-success">{hack.award}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">{hack.summary}</p>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* Certificates */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
-              className="glass-panel rounded-3xl p-6"
-            >
-              <div className="flex items-center gap-2.5 border-b border-border pb-3.5">
-                <Award className="h-4 w-4 text-accent" aria-hidden="true" />
-                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground">
-                  Certificates
-                </h3>
-              </div>
-              <ul className="mt-4 flex flex-col gap-3">
-                {backgroundData.certificates.map((cert) => (
-                  <li key={cert.name}>
-                    <a
-                      href={cert.credentialUrl}
-                      className="group flex items-start justify-between gap-3 rounded-xl border border-transparent p-2 -mx-2 transition-colors hover:border-border hover:bg-white/[0.03]"
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-foreground transition-colors group-hover:text-accent-strong">
-                          {cert.name}
-                        </p>
-                        <p className="mt-0.5 font-mono text-[11px] text-subtle">
-                          {cert.issuer} · {cert.year}
-                        </p>
-                      </div>
-                      <ArrowUpRight
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                        aria-hidden="true"
-                      />
-                    </a>
+                    <h4 className="text-sm font-medium text-foreground">{item.name}</h4>
+                    <p className="mt-0.5 text-xs font-medium text-success">{item.issuer}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{item.detail}</p>
                   </li>
                 ))}
               </ul>
