@@ -4,7 +4,7 @@ export interface NavLinkItem {
   id: string
 }
 
-export interface TrustMetric {
+export interface TrustPillar {
   value: string
   label: string
 }
@@ -14,18 +14,23 @@ export interface ArchitectureNode {
   layer: string
   title: string
   detail: string
-  metric: string
+  tag: string
 }
 
 export interface ServiceItem {
   id: string
   index: string
   title: string
+  tag: string
   painPoint: string
   fix: string
   outcome: string
   deliverables: string[]
-  turnaround: string
+}
+
+export interface CaseStudyHighlight {
+  label: string
+  value: string
 }
 
 export interface CaseStudy {
@@ -33,45 +38,35 @@ export interface CaseStudy {
   index: string
   client: string
   industry: string
-  year: string
   title: string
   summary: string
   problem: string
   built: string
   result: string
-  metrics: {
-    value: string
-    label: string
-  }[]
+  highlights: CaseStudyHighlight[]
   stack: string[]
   accentHue: number
-  // TODO: Replace with live case study / deployed project URLs
-  liveUrl: string
-  testimonial?: {
-    quote: string
-    author: string
-    role: string
-  }
+  liveUrl?: string
+  repoUrl?: string
 }
 
 export interface ProcessStage {
   step: string
   title: string
-  duration: string
+  badge: string
   summary: string
   deliverables: string[]
-  pricingHint: string
+  hint: string
 }
 
-export interface ToolItem {
-  name: string
+export interface ToolGroup {
   category: string
+  items: string[]
 }
 
 export interface ExperienceItem {
   role: string
-  company: string
-  period: string
+  organization: string
   impact: string
 }
 
@@ -79,22 +74,12 @@ export interface EducationItem {
   degree: string
   institution: string
   period: string
-  detail: string
 }
 
-export interface HackathonItem {
-  title: string
-  award: string
-  year: string
-  summary: string
-}
-
-export interface CertificateItem {
+export interface TrainingItem {
   name: string
   issuer: string
-  year: string
-  // TODO: Drop certificate PDF/image files in /public/certificates and link them here
-  credentialUrl: string
+  detail: string
 }
 
 export interface SocialLink {
@@ -104,41 +89,38 @@ export interface SocialLink {
 }
 
 export const siteConfig = {
-  // TODO: Replace with your real name, role, location, and brand monogram
-  name: 'Aarav Mehta',
-  monogram: 'AM',
-  role: 'Independent Web Developer & Product Engineer',
-  location: 'Bengaluru, India · Working worldwide',
+  name: 'Dipanshi Gupta',
+  monogram: 'DG',
+  role: 'AI & Full-Stack Engineer',
+  location: 'Ghaziabad, India',
   timezone: 'IST (UTC+5:30)',
-  availability: 'Booking 1 new client for January', // TODO: Update current availability slot
-  email: 'hello@aaravmehta.dev', // TODO: Replace with your real business email
-  bookingUrl: 'https://cal.com/aaravmehta/intro-call', // TODO: Replace with your real Cal.com / Calendly URL
-  siteUrl: 'https://aaravmehta.dev', // TODO: Replace with your production domain
-  ogImage: '/images/og-preview.png', // TODO: Add a 1200x630 Open Graph image in public/images/og-preview.png
-  seoTitle: 'Aarav Mehta — Independent Web Developer for High-Converting Products',
+  availability: 'Open to internships, engineering opportunities, and select freelance projects',
+  email: 'dipanshiigupta@gmail.com',
+  siteUrl: '',
+  ogImage: '',
+  seoTitle: 'Dipanshi Gupta — AI & Full-Stack Engineer',
   seoDescription:
-    'I help funded startups and service businesses ship faster websites, cleaner web apps, and measurable conversion gains—with fixed scope and direct engineering ownership.',
+    'AI & Full-Stack Engineer based in Ghaziabad, India. I build AI-powered applications, full-stack web experiences, and reliable backend systems around real-world problems.',
   sameAs: [
-    // TODO: Replace with your verified profile URLs
-    'https://github.com/aaravmehta',
-    'https://www.linkedin.com/in/aaravmehta',
-    'https://x.com/aaravmehta',
+    'https://github.com/Dipanshi1',
+    'https://www.linkedin.com/in/dipanshi-gupta/',
+    'https://x.com/dipanshig28',
   ],
   socials: [
     {
       label: 'GitHub',
-      href: 'https://github.com/aaravmehta', // TODO: Replace with real GitHub URL
-      handle: '@aaravmehta',
+      href: 'https://github.com/Dipanshi1',
+      handle: '@Dipanshi1',
     },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/aaravmehta', // TODO: Replace with real LinkedIn URL
-      handle: '/in/aaravmehta',
+      href: 'https://www.linkedin.com/in/dipanshi-gupta/',
+      handle: '/in/dipanshi-gupta',
     },
     {
       label: 'X / Twitter',
-      href: 'https://x.com/aaravmehta', // TODO: Replace with real X URL
-      handle: '@aaravmehta',
+      href: 'https://x.com/dipanshig28',
+      handle: '@dipanshig28',
     },
   ] satisfies SocialLink[],
   copyrightYear: 2026,
@@ -152,96 +134,129 @@ export const navLinks: NavLinkItem[] = [
 ]
 
 export const heroData = {
-  eyebrow: 'Independent Web Engineering',
-  headlineLead: 'Websites & web apps built to',
-  headlineItalic: 'turn traffic into revenue.',
+  eyebrow: 'AI & FULL-STACK ENGINEER · INDIA',
+  headlineLead: 'I build intelligent products that turn complex problems into',
+  headlineItalic: 'practical solutions.',
   subheadline:
-    'I partner directly with founders and product teams to replace slow, dated interfaces with fast, accessible, conversion-focused software—scoped clearly and shipped on schedule.',
-  primaryCta: 'Book a 20-min call',
-  secondaryCta: 'Email me',
-  responseSla: 'Replies within 1 business day · No agency layers',
-  // TODO: Replace placeholder proof metrics with verified numbers from past engagements
+    'AI-powered applications, full-stack experiences, and backend systems—designed with thoughtful engineering and built around real-world needs.',
+  primaryCta: 'Explore selected work',
+  primaryCtaHref: '#work',
+  secondaryCta: 'Get in touch',
   metrics: [
-    { value: '98+', label: 'Avg. Lighthouse score' },
-    { value: '2–5 wk', label: 'Fixed-scope delivery' },
-    { value: '18+', label: 'Products & sites shipped' },
-  ] satisfies TrustMetric[],
+    { value: 'AI products', label: 'Applied AI & NLP' },
+    { value: 'Web engineering', label: 'Frontend & backend' },
+    { value: 'Product thinking', label: 'Problem to solution' },
+  ] satisfies TrustPillar[],
   diagram: {
-    headerLabel: 'Client Outcome System',
-    headerStatus: 'Live Blueprint',
+    headerLabel: 'Engineering Approach',
+    headerStatus: 'End-to-End',
     nodes: [
       {
-        id: 'position',
-        layer: '01 · Discovery',
-        title: 'Clear Positioning & UX Flow',
-        detail: 'Audit drop-offs, sharpen messaging, remove booking friction.',
-        metric: 'Day 1–3',
+        id: 'understand',
+        layer: '01 · Understand',
+        title: 'Problem & Requirements',
+        detail: 'Clarify user needs, edge cases, and desired outcomes before writing code.',
+        tag: 'Scope',
       },
       {
-        id: 'engineer',
-        layer: '02 · Engineering',
-        title: 'Type-Safe React & Edge SSR',
-        detail: 'Sub-second LCP, accessible semantics, fluid motion system.',
-        metric: '99 Perf',
+        id: 'build',
+        layer: '02 · Build',
+        title: 'AI, APIs & Interfaces',
+        detail: 'Develop full-stack apps, REST APIs, and applied AI/NLP workflows in milestones.',
+        tag: 'System',
       },
       {
-        id: 'convert',
-        layer: '03 · Conversion',
-        title: 'Measured Growth & Care',
-        detail: 'Clean analytics, SEO schema, rapid iteration post-launch.',
-        metric: '+34% Leads', // TODO: Replace with verified average outcome metric
+        id: 'deliver',
+        layer: '03 · Deliver',
+        title: 'Testing & Clean Handover',
+        detail: 'Verify functionality, deploy where applicable, and document the codebase.',
+        tag: 'Ship',
       },
     ] satisfies ArchitectureNode[],
     telemetry: [
-      { label: 'LCP', value: '0.8s' },
-      { label: 'CLS', value: '0.00' },
-      { label: 'A11Y', value: 'AA' },
+      { label: 'Focus', value: 'AI + Web' },
+      { label: 'Stack', value: 'TS · PY' },
+      { label: 'Base', value: 'IN · IST' },
     ],
   },
 }
 
 export const servicesData = {
   eyebrow: 'Services',
-  title: 'Built around business bottlenecks,',
-  titleItalic: 'not billable hours.',
+  title: 'Problems I help',
+  titleItalic: 'teams & founders solve.',
   subtitle:
-    'Every engagement starts with what is costing you leads, speed, or engineering velocity—and ends with a measurable improvement in production.',
+    'Practical engineering across full-stack web apps, applied AI features, and backend APIs—scoped around what you actually need built.',
   items: [
     {
-      id: 'marketing-sites',
+      id: 'full-stack-apps',
       index: '01',
-      title: 'Conversion-First Websites',
-      painPoint:
-        'Visitors land from search or referrals, skim a slow or vague site, and leave without booking a call.',
-      fix: 'Messaging hierarchy overhaul, custom design system, sub-second SSR build, technical SEO, and frictionless booking/contact flows.',
-      outcome:
-        'Higher qualified inquiry rate, faster mobile loads, and a brand presence that matches your pricing.',
-      deliverables: ['UX & copy structure', 'Responsive design system', 'SEO & schema markup'],
-      turnaround: '2–3 weeks',
+      title: 'Full-stack application development',
+      tag: 'Full-Stack',
+      painPoint: 'Need a web application but don’t know where to start.',
+      fix: 'End-to-end web applications using React, Next.js, Python, and REST APIs—connecting clean interfaces with dependable backend logic.',
+      outcome: 'A working, structured web application ready for real users and future iteration.',
+      deliverables: [
+        'Frontend & backend architecture',
+        'React / Next.js interface',
+        'REST API integration',
+      ],
     },
     {
-      id: 'web-apps',
+      id: 'ai-features',
       index: '02',
-      title: 'SaaS Frontends & Dashboards',
-      painPoint:
-        'Your core product feels sluggish or inconsistent, forcing engineers to patch UI bugs instead of shipping features.',
-      fix: 'Component library in React & TypeScript, accessible interaction patterns, optimistic state flows, and clean API integration.',
-      outcome:
-        'Faster onboarding, fewer support tickets, and a codebase your team genuinely enjoys extending.',
-      deliverables: ['Typed component kit', 'Interactive dashboards', 'Performance tuning'],
-      turnaround: '3–5 weeks',
+      title: 'AI-powered features & LLM applications',
+      tag: 'AI / NLP',
+      painPoint: 'Need to integrate AI into a product.',
+      fix: 'Applied AI capabilities built with RAG pipelines, NLP workflows, and evaluation-aware LLM integrations focused on practical reliability.',
+      outcome: 'Useful AI features grounded in real workflows rather than fragile prototypes.',
+      deliverables: [
+        'RAG & evidence retrieval flows',
+        'NLP query classification',
+        'Evaluation-aware LLM workflows',
+      ],
     },
     {
-      id: 'performance-audits',
+      id: 'backend-apis',
       index: '03',
-      title: 'Speed, A11y & Polish Sprints',
-      painPoint:
-        'Core Web Vitals are hurting rankings, mobile layouts jitter, and accessibility gaps block enterprise deals.',
-      fix: 'Targeted bundle reduction, layout-shift elimination, WCAG AA remediation, and crisp motion restraint using reduced-motion defaults.',
-      outcome:
-        'Green Lighthouse metrics, stronger search visibility, and enterprise-ready accessibility compliance.',
-      deliverables: ['Root-cause audit report', 'PR-ready fixes', 'Before/after benchmarks'],
-      turnaround: '1 week',
+      title: 'Python backend & REST API development',
+      tag: 'Backend',
+      painPoint: 'Backend APIs are missing or need development.',
+      fix: 'Python backend services with FastAPI, request validation, SQLite persistence, clear error handling, and maintainable endpoint design.',
+      outcome: 'Clean, predictable APIs that are straightforward to test, connect, and extend.',
+      deliverables: [
+        'FastAPI REST endpoints',
+        'Request validation & error handling',
+        'SQLite data layer',
+      ],
+    },
+    {
+      id: 'frontend-ui',
+      index: '04',
+      title: 'Responsive frontend & UI implementation',
+      tag: 'Frontend',
+      painPoint: 'Existing interfaces feel confusing or outdated.',
+      fix: 'Translating Figma designs and requirements into clean, responsive, accessible React and Tailwind CSS interfaces.',
+      outcome: 'A clearer, more usable product experience across desktop and mobile screens.',
+      deliverables: [
+        'Figma to React & Tailwind UI',
+        'Responsive layouts',
+        'Accessible markup & interaction',
+      ],
+    },
+    {
+      id: 'mvp-development',
+      index: '05',
+      title: 'Product prototyping & MVP development',
+      tag: 'MVP',
+      painPoint: 'Need to turn an idea into a working MVP.',
+      fix: 'Focused end-to-end scope delivered in tested milestones—prioritizing core functionality first with clear documentation and handover.',
+      outcome: 'A functional MVP you can validate, demo, and iterate on with confidence.',
+      deliverables: [
+        'Scoped milestone plan',
+        'Tested core workflows',
+        'Documentation & clean handover',
+      ],
     },
   ] satisfies ServiceItem[],
 }
@@ -249,242 +264,226 @@ export const servicesData = {
 export const caseStudiesData = {
   eyebrow: 'Selected Work',
   title: 'Real engineering problems,',
-  titleItalic: 'clear outcomes.',
+  titleItalic: 'practical builds.',
   subtitle:
-    'Three representative engagements structured around what broke, what shipped, and what changed after launch.',
-  // TODO: Replace all case studies, metrics, URLs, and testimonials with your real client projects
+    'Selected projects across applied AI, full-stack product engineering, LLM evaluation, and backend fundamentals.',
   items: [
     {
-      id: 'kestrel-billing',
+      id: 'manaksetu',
       index: '01',
-      client: 'Kestrel Billing',
-      industry: 'B2B FinTech SaaS',
-      year: '2026',
-      title: 'Re-architecting a slow marketing site and self-serve pricing flow',
+      client: 'ManakSetu',
+      industry: 'Featured · AI & Product Engineering',
+      title:
+        'Turning complex Indian standards and procurement requirements into structured intelligence',
       summary:
-        'A full frontend rebuild focused on page speed, clearer enterprise positioning, and faster demo booking.',
+        'An AI-powered platform focused on helping users navigate complex Indian standards and procurement requirements through structured evidence retrieval.',
       problem:
-        'Their legacy marketing site took 4.8s to paint on mobile, buried plan comparisons across four pages, and lost 68% of pricing visitors before reaching the demo form.',
+        'Indian standards and procurement requirements are dense and spread across technical documentation, making it slow and error-prone to locate relevant details and understand what applies.',
       built:
-        'Designed and engineered a TanStack Start & Tailwind v4 site with an interactive plan estimator, accessible Cal.com booking modal, automated Open Graph tags, and edge-cached SSR.',
+        'Contributed to Smart India Hackathon team leadership, frontend implementation, and backend/API integration within an architecture combining Next.js, React, FastAPI, AI/RAG evidence retrieval workflows, and Qdrant.',
       result:
-        'Mobile LCP dropped under 1.1s, qualified demo requests grew by 42% in the first 60 days, and the founding team could ship landing experiments in minutes.',
-      metrics: [
-        { value: '+42%', label: 'Qualified demo bookings' }, // TODO: Verify real metric
-        { value: '0.9s', label: 'Mobile LCP' },
-        { value: '99', label: 'Performance score' },
+        'Delivered a working end-to-end application that organizes evidence retrieval into a clear, usable interface—turning unstructured requirements into navigable product intelligence.',
+      highlights: [
+        { label: 'Contribution', value: 'Team leadership, frontend & API integration' },
+        { label: 'Workflow', value: 'AI/RAG evidence retrieval with Qdrant' },
+        { label: 'Architecture', value: 'Next.js & React UI · FastAPI backend' },
       ],
-      stack: ['TanStack Start', 'React 19', 'TypeScript', 'Tailwind v4'],
+      stack: ['Next.js', 'React', 'FastAPI', 'AI/RAG', 'Qdrant'],
       accentHue: 242,
-      liveUrl: 'https://example.com/kestrel',
-      testimonial: {
-        quote:
-          'Aarav thought like a product partner from day one. He spotted two funnel leaks in our pricing flow before writing a single line of code.',
-        author: 'Rohan Kulkarni', // TODO: Replace with real client name
-        role: 'Co-founder, Kestrel Billing', // TODO: Replace with real client role
-      },
+      liveUrl: 'https://project-manak-setu.vercel.app',
     },
     {
-      id: 'harbor-clinic',
+      id: 'university-chatbot',
       index: '02',
-      client: 'Harbor Health',
-      industry: 'Digital Healthcare',
-      year: '2025',
-      title: 'Patient intake portal that cut drop-offs during mobile booking',
+      client: 'University Student Support Chatbot',
+      industry: 'AI / NLP',
+      title: 'Making university information more accessible through NLP-based query classification',
       summary:
-        'Replaced a clunky multi-page PDF form with a calm, WCAG AA compliant guided booking experience.',
+        'An interactive student support assistant that classifies university-related queries into structured intents using classical NLP.',
       problem:
-        'Over half of patients abandoned intake on mobile due to tiny tap targets, confusing insurance validation, and lost progress whenever a tab refreshed.',
+        'Students frequently need answers to common academic and administrative questions that are scattered across notices, portals, and documents.',
       built:
-        'Shipped a resilient 3-step booking flow with local draft persistence, keyboard-first navigation, instant inline validation, and clear clinic slot availability.',
+        'Built a 26-intent NLP classification pipeline using TF-IDF vectorization and LinearSVC, backed by an experimental setup for model evaluation and deployed as a Streamlit web application.',
       result:
-        'Intake completion rose from 44% to 79%, front-desk follow-up calls fell by a third, and the interface passed an external WCAG 2.2 AA review on the first pass.',
-      metrics: [
-        { value: '79%', label: 'Form completion rate' }, // TODO: Verify real metric
-        { value: '-33%', label: 'Support call volume' },
-        { value: 'WCAG AA', label: 'Verified on first pass' },
+        'Shipped a reproducible, publicly accessible NLP application that demonstrates structured data preparation, model evaluation, and end-to-end deployment.',
+      highlights: [
+        { label: 'Intent scope', value: '26 university support intents' },
+        { label: 'Model pipeline', value: 'TF-IDF + LinearSVC' },
+        { label: 'Validation', value: 'Structured experimental & evaluation setup' },
       ],
-      stack: ['React', 'TypeScript', 'Motion', 'Radix Primitives'],
+      stack: ['Python', 'Scikit-learn', 'NLP', 'Streamlit'],
       accentHue: 185,
-      liveUrl: 'https://example.com/harbor',
+      liveUrl: 'https://universityaichatbotsystem.streamlit.app/',
+      repoUrl: 'https://github.com/Dipanshi1/ai_chatbot_system',
     },
     {
-      id: 'monolith-docs',
+      id: 'arbiter',
       index: '03',
-      client: 'Northline Data',
-      industry: 'Developer Infrastructure',
-      year: '2025',
-      title: 'Unified product console and interactive onboarding sandbox',
+      client: 'Arbiter',
+      industry: 'Backend · Research Engineering',
+      title: 'Exploring cost-aware and quality-aware compute allocation across multiple LLMs',
       summary:
-        'Streamlined API key management, live request logs, and usage alerts into a single responsive workspace.',
+        'A backend and research engineering project focused on multi-LLM routing policies and reproducible evaluation infrastructure.',
       problem:
-        'New developers struggled to make their first API call because configuration lived in three disconnected tabs with no live feedback or copyable examples.',
+        'Routing every request to a single large model increases compute cost unnecessarily, while ad-hoc routing lacks the visibility needed to reason about quality and consistency.',
       built:
-        'Built a dark-mode liquid-glass console with command-palette navigation, streaming log filters, one-click snippet copying, and optimistic settings mutations.',
+        'Implemented routing policies along with evaluation infrastructure, telemetry collection, deterministic replay support, and automated testing to inspect system behavior systematically.',
       result:
-        'Time-to-first-API-call dropped from 19 minutes to under 4 minutes, lifting week-one workspace activation by 28%.',
-      metrics: [
-        { value: '3.8m', label: 'Time to first API call' }, // TODO: Verify real metric
-        { value: '+28%', label: 'Week-1 activation' },
-        { value: '0', label: 'Critical UI regressions' },
+        'Established a reproducible engineering testbed for evaluating how different routing strategies balance cost and quality across multiple language models.',
+      highlights: [
+        { label: 'Routing', value: 'Cost-aware & quality-aware policies' },
+        { label: 'Observability', value: 'Telemetry & deterministic replay' },
+        { label: 'Quality', value: 'Evaluation & automated testing suite' },
       ],
-      stack: ['TanStack Router', 'TypeScript', 'Tailwind v4', 'Vite'],
+      stack: ['Python', 'LLM Evaluation', 'Routing', 'Testing Infrastructure'],
       accentHue: 265,
-      liveUrl: 'https://example.com/northline',
-      testimonial: {
-        quote:
-          'Rare blend of visual taste and serious engineering discipline. The UI feels effortless even when streaming thousands of log rows.',
-        author: 'Maya Lin', // TODO: Replace with real client name
-        role: 'VP Engineering, Northline Data', // TODO: Replace with real client role
-      },
+      repoUrl: 'https://github.com/Dipanshi1/arbiter',
+    },
+    {
+      id: 'student-management-api',
+      index: '04',
+      client: 'Student Management API',
+      industry: 'Backend Fundamentals',
+      title: 'Independently implemented REST API grounded in backend engineering fundamentals',
+      summary:
+        'A self-contained FastAPI service demonstrating request validation, authentication, error handling, and clean API structure.',
+      problem:
+        'Wanted to build a clean, reliable backend service from scratch to apply core API design principles, data validation, and predictable error handling.',
+      built:
+        'Designed and implemented REST endpoints with Python and FastAPI, integrating SQLite persistence, input validation, authentication flows, and structured error responses.',
+      result:
+        'Produced a clear, maintainable backend codebase reflecting practical fundamentals ready to extend into full-stack applications.',
+      highlights: [
+        { label: 'Framework', value: 'Python & FastAPI REST architecture' },
+        { label: 'Reliability', value: 'Validation, auth & error handling' },
+        { label: 'Persistence', value: 'SQLite database layer' },
+      ],
+      stack: ['Python', 'FastAPI', 'REST APIs', 'SQLite'],
+      accentHue: 210,
     },
   ] satisfies CaseStudy[],
 }
 
 export const processData = {
   eyebrow: 'How I Work',
-  title: 'Predictable process.',
-  titleItalic: 'Zero guesswork.',
+  title: 'Clear process.',
+  titleItalic: 'Thoughtful execution.',
   subtitle:
-    'A simple three-stage engagement model designed for founders who want senior execution without managing a full-time hire.',
+    'A straightforward three-stage workflow focused on understanding the problem, building reliably, and handing over clean work.',
   stages: [
     {
       step: '01',
-      title: 'Audit',
-      duration: '3–5 days',
-      summary:
-        'We start with a focused diagnostic of your current site or product: conversion leaks, performance bottlenecks, UX clarity, and SEO gaps. You get a ranked action plan you can execute immediately—with or without me.',
+      title: 'Understand',
+      badge: 'Stage 01',
+      summary: 'Discuss the problem, requirements, and desired outcome.',
       deliverables: [
-        'Recorded Loom teardown & prioritized roadmap',
-        'Performance, SEO & accessibility baseline',
-        'Fixed-price build proposal with clear milestones',
+        'Clarify goals, users, and constraints',
+        'Define practical technical scope',
+        'Align on what done looks like',
       ],
-      pricingHint: 'Fixed fee · Credited if you proceed', // TODO: Add exact audit pricing if desired
+      hint: 'Problem clarity first',
     },
     {
       step: '02',
-      title: 'Fixed-scope build',
-      duration: '2–5 weeks',
-      summary:
-        'Weekly live staging links, async updates, and direct Slack/email access—no endless status meetings. Everything is scoped upfront so timeline and investment stay locked with zero surprise invoices.',
+      title: 'Build',
+      badge: 'Stage 02',
+      summary: 'Develop the solution in clear milestones, testing functionality along the way.',
       deliverables: [
-        'Responsive, accessible production frontend',
-        'Clean TypeScript repo & documentation',
-        'Analytics, metadata & launch verification',
+        'Focused implementation in manageable steps',
+        'Frontend, backend, and AI integration as needed',
+        'Functional checks at each milestone',
       ],
-      pricingHint: 'Fixed scope · 50% start / 50% launch', // TODO: Add starting project rate if desired
+      hint: 'Transparent progress',
     },
     {
       step: '03',
-      title: 'Monthly care plan',
-      duration: 'Ongoing · Cancel anytime',
-      summary:
-        'Websites decay when left untouched. After launch, I stay on retainer to ship new landing pages, run conversion experiments, upgrade dependencies, and keep Lighthouse scores in the green.',
+      title: 'Deliver',
+      badge: 'Stage 03',
+      summary: 'Deploy where applicable, document the work, and provide a clean handover.',
       deliverables: [
-        'Priority bug fixes & dependency upkeep',
-        'Up to 2 landing or UI iterations per month',
-        'Quarterly speed, SEO & uptime check-in',
+        'Deployment setup where applicable',
+        'Readable code & setup documentation',
+        'Clean handover for ongoing use',
       ],
-      pricingHint: 'Monthly retainer · Optional after launch', // TODO: Add monthly retainer rate if desired
+      hint: 'Built to be maintained',
     },
   ] satisfies ProcessStage[],
 }
 
 export const toolsData = {
   eyebrow: 'Core Stack',
-  subtitle: 'Chosen for longevity, speed, and developer ergonomics—not hype.',
-  items: [
-    { name: 'React 19', category: 'UI' },
-    { name: 'TypeScript', category: 'Language' },
-    { name: 'TanStack Start', category: 'Full-stack' },
-    { name: 'Tailwind CSS v4', category: 'Styling' },
-    { name: 'Motion', category: 'Interaction' },
-    { name: 'Vite & Nitro', category: 'Build / Edge' },
-    { name: 'Node.js', category: 'Runtime' },
-    { name: 'PostgreSQL', category: 'Data' },
-    { name: 'Figma', category: 'Design' },
-    { name: 'Oxlint', category: 'Quality' },
-  ] satisfies ToolItem[],
+  subtitle: 'Technologies and tools grouped by capability across AI, backend, and web engineering.',
+  groups: [
+    {
+      category: 'Frontend',
+      items: ['React', 'Next.js', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
+    },
+    {
+      category: 'Backend',
+      items: ['Python', 'FastAPI', 'REST APIs', 'SQLite'],
+    },
+    {
+      category: 'AI / ML',
+      items: ['Pandas', 'Scikit-learn', 'NLP', 'TF-IDF', 'OpenCV', 'LLM Applications'],
+    },
+    {
+      category: 'Tools',
+      items: ['Git', 'GitHub', 'Figma', 'Streamlit'],
+    },
+    {
+      category: 'Cloud',
+      items: ['AWS Fundamentals'],
+    },
+  ] satisfies ToolGroup[],
 }
 
 export const backgroundData = {
   eyebrow: 'Background',
-  title: 'Engineering roots,',
-  titleItalic: 'independent craft.',
-  subtitle: 'A compact snapshot of where I have built, studied, and earned recognition.',
+  title: 'Engineering foundations,',
+  titleItalic: 'hands-on leadership.',
+  subtitle: 'A snapshot of my leadership roles, project training, and academic background.',
   experience: [
-    // TODO: Replace with your real work experience
     {
-      role: 'Independent Web Developer',
-      company: 'Self-Employed',
-      period: '2024 — Present',
+      role: 'Design Lead',
+      organization: 'GDG on Campus ABESEC',
       impact:
-        'Partnering with early-stage SaaS founders and agencies on launches, dashboards, and speed overhauls.',
+        'Leading design initiatives and visual communication for the campus developer community.',
     },
     {
-      role: 'Frontend Engineer',
-      company: 'Vertex Cloud Systems',
-      period: '2022 — 2024',
+      role: 'SIH Team Leadership & Frontend/API Integration',
+      organization: 'ManakSetu',
       impact:
-        'Led the shared React design system across 4 web products, cutting UI bundle size by 38% and standardizing WCAG AA patterns.',
-    },
-    {
-      role: 'Software Engineer Intern',
-      company: 'Pixelcraft Studio',
-      period: '2021 — 2022',
-      impact:
-        'Built interactive campaign microsites and CMS-backed marketing pages for B2B clients.',
+        'Contributed to Smart India Hackathon team leadership, building the frontend interface and integrating backend APIs for an AI-assisted standards intelligence platform.',
     },
   ] satisfies ExperienceItem[],
   education: [
-    // TODO: Replace with your real degree, university, and graduation years
     {
-      degree: 'B.Tech in Computer Science & Engineering',
-      institution: 'National Institute of Technology',
-      period: '2018 — 2022',
-      detail: 'First Class with Distinction · Human-Computer Interaction & Web Systems',
+      degree: 'B.Tech in Computer Science & Engineering (CSE)',
+      institution: 'ABES Engineering College',
+      period: 'Graduation: 2028',
     },
   ] satisfies EducationItem[],
-  hackathons: [
-    // TODO: Replace with your real hackathon wins or notable open-source milestones
+  training: [
     {
-      title: 'ETHIndia Buildathon',
-      award: 'Finalist · Best UX Track',
-      year: '2024',
-      summary:
-        'Built a zero-friction developer analytics overlay with real-time stream filtering in 36 hours.',
+      name: 'Project-Based Training',
+      issuer: 'HCLTech–NASSCOM',
+      detail: 'Hands-on training centered around applied software and project execution.',
     },
     {
-      title: 'React India Hackathon',
-      award: '1st Place · Accessibility',
-      year: '2023',
-      summary: 'Shipped an open-source keyboard navigation auditor and live focus-ring visualizer.',
+      name: 'Cloud Foundations',
+      issuer: 'AWS Academy',
+      detail: 'Foundational coursework covering core AWS cloud concepts and services.',
     },
-  ] satisfies HackathonItem[],
-  certificates: [
-    // TODO: Replace with your real certificates and add files in /public/certificates/
-    {
-      name: 'Web Accessibility Specialist (WCAG 2.2)',
-      issuer: 'Deque / IAAP Prep',
-      year: '2025',
-      credentialUrl: '/certificates/accessibility-cert.pdf',
-    },
-    {
-      name: 'Meta Front-End Developer Specialization',
-      issuer: 'Coursera',
-      year: '2023',
-      credentialUrl: '/certificates/frontend-cert.pdf',
-    },
-  ] satisfies CertificateItem[],
+  ] satisfies TrainingItem[],
 }
 
 export const footerData = {
-  eyebrow: 'Ready when you are',
-  headlineLead: 'Have a product or site that needs to',
-  headlineItalic: 'perform like it should?',
+  eyebrow: 'Get in touch',
+  headlineLead: 'Have a problem worth solving or a team that',
+  headlineItalic: 'builds with care?',
   subheadline:
-    'Book a 20-minute intro call to walk through your goals, or send a quick note by email. No pitch deck required.',
-  primaryCta: 'Book a call',
+    'I’m open to internships, engineering opportunities, and select freelance projects. Reach out directly by email to start a conversation.',
+  primaryCta: 'Get in touch',
   secondaryCta: 'Copy email',
-  note: 'Currently accepting 1 project for January · Direct senior execution', // TODO: Update availability note
+  note: 'Ghaziabad, India · Replies directly via dipanshiigupta@gmail.com',
 }
