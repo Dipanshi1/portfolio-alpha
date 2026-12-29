@@ -1,13 +1,11 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { heroData, siteConfig } from '@/data/portfolioData'
-import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import { SILK_EASE } from '@/lib/motion'
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null)
-  const { copied, copy } = useCopyToClipboard()
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -76,43 +74,23 @@ export function Hero() {
               />
             </a>
 
-            <button
-              type="button"
-              onClick={() => copy(siteConfig.email)}
+            <a
+              href={`mailto:${siteConfig.email}`}
               className="glass-pill glass-interactive inline-flex h-12 items-center gap-2.5 rounded-xl px-5 text-sm font-medium text-foreground active:scale-[0.98]"
-              aria-live="polite"
             >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 text-success" aria-hidden="true" />
-                  <span>Copied {siteConfig.email}</span>
-                </>
-              ) : (
-                <>
-                  <Mail className="h-4 w-4 text-muted" aria-hidden="true" />
-                  <span>{heroData.secondaryCta}</span>
-                  <Copy className="ml-0.5 h-3.5 w-3.5 text-subtle" aria-hidden="true" />
-                </>
-              )}
-            </button>
+              <Mail className="h-4 w-4 text-muted" aria-hidden="true" />
+              <span>{heroData.secondaryCta}</span>
+            </a>
           </motion.div>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-subtle"
+            className="mt-4 inline-flex items-center gap-1.5 text-xs text-subtle"
           >
+            <MapPin className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
             <span>{siteConfig.location}</span>
-            <span aria-hidden="true" className="text-border-strong">
-              ·
-            </span>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground"
-            >
-              Open mail app ({siteConfig.email})
-            </a>
           </motion.p>
 
           {/* Compact Trust Pillars */}
