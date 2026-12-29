@@ -74,12 +74,12 @@ export const Route = createRootRoute({
       { rel: 'icon', type: 'image/svg+xml', href: '/favicons/favicon.svg' },
       ...(siteConfig.siteUrl ? [{ rel: 'canonical', href: siteConfig.siteUrl }] : []),
       { rel: 'stylesheet', href: appCss },
-      // Google Fonts: Instrument Serif + Inter Variable
+      // Google Fonts: Playfair Display + Instrument Serif + Inter Variable
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@1,500&display=swap',
       },
     ],
     scripts: [
