@@ -67,7 +67,7 @@ function CaseStudyCard({ study, index, total }: CaseStudyCardProps) {
                 <a
                   href={study.liveUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="glass-pill glass-interactive inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-foreground"
                   aria-label={`Open live demo for ${study.client}`}
                 >
@@ -79,7 +79,7 @@ function CaseStudyCard({ study, index, total }: CaseStudyCardProps) {
                 <a
                   href={study.repoUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="glass-pill glass-interactive inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-muted hover:text-foreground"
                   aria-label={`View source code repository for ${study.client}`}
                 >

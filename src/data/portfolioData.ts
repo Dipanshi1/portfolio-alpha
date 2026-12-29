@@ -82,6 +82,18 @@ export interface TrainingItem {
   detail: string
 }
 
+export interface CertificationLink {
+  label: string
+  href: string
+}
+
+export interface CertificationItem {
+  name: string
+  issuer: string
+  type?: string
+  links: CertificationLink[]
+}
+
 export interface SocialLink {
   label: string
   href: string
@@ -292,6 +304,7 @@ export const caseStudiesData = {
       stack: ['Next.js', 'React', 'FastAPI', 'AI/RAG', 'Qdrant'],
       accentHue: 242,
       liveUrl: 'https://project-manak-setu.vercel.app',
+      repoUrl: 'https://github.com/Dipanshi1/ManakSetu',
     },
     {
       id: 'university-chatbot',
@@ -361,6 +374,7 @@ export const caseStudiesData = {
       ],
       stack: ['Python', 'FastAPI', 'REST APIs', 'SQLite'],
       accentHue: 210,
+      repoUrl: 'https://github.com/Dipanshi1/student-management-api',
     },
   ] satisfies CaseStudy[],
 }
@@ -470,12 +484,49 @@ export const backgroundData = {
       issuer: 'HCLTech–NASSCOM',
       detail: 'Hands-on training centered around applied software and project execution.',
     },
-    {
-      name: 'Cloud Foundations',
-      issuer: 'AWS Academy',
-      detail: 'Foundational coursework covering core AWS cloud concepts and services.',
-    },
   ] satisfies TrainingItem[],
+  certifications: [
+    {
+      name: 'AWS Academy Graduate – Cloud Foundations',
+      issuer: 'AWS Academy',
+      type: 'Training Badge',
+      links: [
+        {
+          label: 'View badge',
+          href: 'https://www.credly.com/badges/4e8d2c57-927b-4a14-a3af-bf4eda9de222/public_url',
+        },
+        {
+          label: 'Certificate',
+          href: 'https://drive.google.com/file/d/1-dhUFYDxmY42AJF46i9-Euxq2ihQ4NTw/view?usp=sharing',
+        },
+      ],
+    },
+    {
+      name: 'AWS Academy Graduate – Cloud Architecting',
+      issuer: 'AWS Academy',
+      type: 'Training Badge',
+      links: [
+        {
+          label: 'View badge',
+          href: 'https://www.credly.com/badges/7250c06e-65ae-4e1c-80b3-90b2a8b71392/public_url',
+        },
+        {
+          label: 'Certificate',
+          href: 'https://drive.google.com/file/d/16kP8oVBOfEVCll7jgqFP8mH2XMVrI4AG/view?usp=sharing',
+        },
+      ],
+    },
+    {
+      name: 'Exploratory Data Analysis',
+      issuer: 'FutureSkills Prime (NASSCOM)',
+      links: [
+        {
+          label: 'View credential',
+          href: 'https://www.futureskillsprime.in/iDH/user/credential/view/32914-eeaee6d5-c3a1-11f1-bcca-005056b48b54',
+        },
+      ],
+    },
+  ] satisfies CertificationItem[],
 }
 
 export const footerData = {

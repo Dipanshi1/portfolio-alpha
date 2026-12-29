@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Award, Briefcase, GraduationCap } from 'lucide-react'
+import { ArrowUpRight, Award, BadgeCheck, Briefcase, GraduationCap } from 'lucide-react'
 import { backgroundData } from '@/data/portfolioData'
 import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
@@ -34,36 +34,67 @@ export function Background() {
 
         {/* Compact Asymmetric Grid */}
         <div className="mt-12 grid gap-5 lg:grid-cols-12">
-          {/* Leadership & Project Experience */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={SILK_VIEWPORT}
-            transition={{ duration: 0.64, ease: SILK_EASE }}
-            className="glass-panel glass-interactive spotlight-card rounded-3xl p-6 sm:p-7 lg:col-span-7"
-          >
-            <div className="flex items-center gap-2.5 border-b border-border pb-4">
-              <Briefcase className="h-4 w-4 text-accent" aria-hidden="true" />
-              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground">
-                Leadership & Experience
-              </h3>
-            </div>
+          {/* Left Stack: Leadership & Experience + Training */}
+          <div className="flex flex-col gap-5 lg:col-span-7">
+            {/* Leadership & Project Experience */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={SILK_VIEWPORT}
+              transition={{ duration: 0.64, ease: SILK_EASE }}
+              className="glass-panel glass-interactive spotlight-card rounded-3xl p-6 sm:p-7"
+            >
+              <div className="flex items-center gap-2.5 border-b border-border pb-4">
+                <Briefcase className="h-4 w-4 text-accent" aria-hidden="true" />
+                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground">
+                  Leadership & Experience
+                </h3>
+              </div>
 
-            <ol className="mt-5 flex flex-col gap-5">
-              {backgroundData.experience.map((item) => (
-                <li
-                  key={`${item.organization}-${item.role}`}
-                  className="border-b border-border/70 pb-5 last:border-b-0 last:pb-0"
-                >
-                  <h4 className="text-base font-medium text-foreground">{item.role}</h4>
-                  <p className="mt-0.5 text-xs font-medium text-accent/90">{item.organization}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.impact}</p>
-                </li>
-              ))}
-            </ol>
-          </motion.div>
+              <ol className="mt-5 flex flex-col gap-5">
+                {backgroundData.experience.map((item) => (
+                  <li
+                    key={`${item.organization}-${item.role}`}
+                    className="border-b border-border/70 pb-5 last:border-b-0 last:pb-0"
+                  >
+                    <h4 className="text-base font-medium text-foreground">{item.role}</h4>
+                    <p className="mt-0.5 text-xs font-medium text-accent/90">{item.organization}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.impact}</p>
+                  </li>
+                ))}
+              </ol>
+            </motion.div>
 
-          {/* Right Stack: Education & Training */}
+            {/* Training & Foundations */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={SILK_VIEWPORT}
+              transition={{ duration: 0.62, delay: 0.08, ease: SILK_EASE }}
+              className="glass-panel glass-interactive spotlight-card rounded-3xl p-6 sm:p-7"
+            >
+              <div className="flex items-center gap-2.5 border-b border-border pb-4">
+                <Award className="h-4 w-4 text-accent" aria-hidden="true" />
+                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground">
+                  Training & Foundations
+                </h3>
+              </div>
+              <ul className="mt-5 flex flex-col gap-4">
+                {backgroundData.training.map((item) => (
+                  <li
+                    key={`${item.issuer}-${item.name}`}
+                    className="border-b border-border/70 pb-4 last:border-b-0 last:pb-0"
+                  >
+                    <h4 className="text-base font-medium text-foreground">{item.name}</h4>
+                    <p className="mt-0.5 text-xs font-medium text-success">{item.issuer}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
+
+          {/* Right Stack: Education + Certifications & Badges */}
           <div className="flex flex-col gap-5 lg:col-span-5">
             {/* Education */}
             <motion.div
@@ -94,7 +125,7 @@ export function Background() {
               </ul>
             </motion.div>
 
-            {/* Training & Foundations */}
+            {/* Certifications & Badges */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -103,20 +134,41 @@ export function Background() {
               className="glass-panel glass-interactive spotlight-card rounded-3xl p-6"
             >
               <div className="flex items-center gap-2.5 border-b border-border pb-3.5">
-                <Award className="h-4 w-4 text-accent" aria-hidden="true" />
+                <BadgeCheck className="h-4 w-4 text-accent" aria-hidden="true" />
                 <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-foreground">
-                  Training & Foundations
+                  Certifications & Badges
                 </h3>
               </div>
               <ul className="mt-4 flex flex-col gap-4">
-                {backgroundData.training.map((item) => (
+                {backgroundData.certifications.map((cert) => (
                   <li
-                    key={`${item.issuer}-${item.name}`}
-                    className="border-b border-border/70 pb-3.5 last:border-b-0 last:pb-0"
+                    key={`${cert.issuer}-${cert.name}`}
+                    className="border-b border-border/70 pb-4 last:border-b-0 last:pb-0"
                   >
-                    <h4 className="text-sm font-medium text-foreground">{item.name}</h4>
-                    <p className="mt-0.5 text-xs font-medium text-success">{item.issuer}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">{item.detail}</p>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                      <h4 className="text-sm font-medium text-foreground">{cert.name}</h4>
+                      {cert.type && (
+                        <span className="rounded-full border border-border bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-subtle">
+                          {cert.type}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-xs font-medium text-success">{cert.issuer}</p>
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {cert.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="glass-pill glass-interactive inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium text-foreground/85 hover:text-foreground"
+                          aria-label={`${link.label} for ${cert.name}`}
+                        >
+                          <span>{link.label}</span>
+                          <ArrowUpRight className="h-3 w-3 text-accent" aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
                   </li>
                 ))}
               </ul>
