@@ -4,35 +4,41 @@ import { MotionConfig } from 'framer-motion'
 import { siteConfig } from '@/data/portfolioData'
 import appCss from '@/styles.css?url'
 
-const jsonLd = {
+const personSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${siteConfig.siteUrl}/#person`,
-      name: siteConfig.name,
-      jobTitle: siteConfig.role,
-      url: siteConfig.siteUrl,
-      email: `mailto:${siteConfig.email}`,
-      sameAs: siteConfig.sameAs,
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${siteConfig.siteUrl}/#service`,
-      name: `${siteConfig.name} — Web Engineering Studio`,
-      description: siteConfig.seoDescription,
-      url: siteConfig.siteUrl,
-      provider: {
-        '@id': `${siteConfig.siteUrl}/#person`,
-      },
-      areaServed: 'Worldwide',
-      serviceType: [
-        'Conversion-First Websites',
-        'SaaS Frontends & Dashboards',
-        'Performance & Accessibility Audits',
-      ],
-    },
+  '@type': 'Person',
+  name: siteConfig.name,
+  jobTitle: siteConfig.role,
+  email: `mailto:${siteConfig.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Ghaziabad',
+    addressCountry: 'IN',
+  },
+  homeLocation: {
+    '@type': 'Place',
+    name: siteConfig.location,
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'ABES Engineering College',
+  },
+  knowsAbout: [
+    'Artificial Intelligence',
+    'Natural Language Processing',
+    'LLM Applications',
+    'Full-Stack Web Development',
+    'React',
+    'Next.js',
+    'Python',
+    'FastAPI',
   ],
+  sameAs: siteConfig.sameAs,
+}
+
+if (siteConfig.siteUrl) {
+  personSchema['@id'] = `${siteConfig.siteUrl}/#person`
+  personSchema.url = siteConfig.siteUrl
 }
 
 export const Route = createRootRoute({
@@ -48,18 +54,25 @@ export const Route = createRootRoute({
       { property: 'og:type', content: 'website' },
       { property: 'og:title', content: siteConfig.seoTitle },
       { property: 'og:description', content: siteConfig.seoDescription },
-      { property: 'og:url', content: siteConfig.siteUrl },
+      ...(siteConfig.siteUrl ? [{ property: 'og:url', content: siteConfig.siteUrl }] : []),
       { property: 'og:site_name', content: siteConfig.name },
-      { property: 'og:image', content: `${siteConfig.siteUrl}${siteConfig.ogImage}` },
+      ...(siteConfig.siteUrl && siteConfig.ogImage
+        ? [{ property: 'og:image', content: `${siteConfig.siteUrl}${siteConfig.ogImage}` }]
+        : []),
       // Twitter Cards
-      { name: 'twitter:card', content: 'summary_large_image' },
+      {
+        name: 'twitter:card',
+        content: siteConfig.ogImage ? 'summary_large_image' : 'summary',
+      },
       { name: 'twitter:title', content: siteConfig.seoTitle },
       { name: 'twitter:description', content: siteConfig.seoDescription },
-      { name: 'twitter:image', content: `${siteConfig.siteUrl}${siteConfig.ogImage}` },
+      ...(siteConfig.siteUrl && siteConfig.ogImage
+        ? [{ name: 'twitter:image', content: `${siteConfig.siteUrl}${siteConfig.ogImage}` }]
+        : []),
     ],
     links: [
       { rel: 'icon', type: 'image/svg+xml', href: '/favicons/favicon.svg' },
-      { rel: 'canonical', href: siteConfig.siteUrl },
+      ...(siteConfig.siteUrl ? [{ rel: 'canonical', href: siteConfig.siteUrl }] : []),
       { rel: 'stylesheet', href: appCss },
       // Google Fonts: Instrument Serif + Inter Variable
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -72,7 +85,7 @@ export const Route = createRootRoute({
     scripts: [
       {
         type: 'application/ld+json',
-        children: JSON.stringify(jsonLd),
+        children: JSON.stringify(personSchema),
       },
     ],
   }),
