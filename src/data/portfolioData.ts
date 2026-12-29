@@ -122,6 +122,7 @@ export const siteConfig = {
     'https://github.com/Dipanshi1',
     'https://www.linkedin.com/in/dipanshi-gupta/',
     'https://x.com/dipanshig28',
+    'https://me.developers.google.com/u/111250964267643470729',
   ],
   socials: [
     {
@@ -138,6 +139,11 @@ export const siteConfig = {
       label: 'X / Twitter',
       href: 'https://x.com/dipanshig28',
       handle: '@dipanshig28',
+    },
+    {
+      label: 'Google Developer',
+      href: 'https://me.developers.google.com/u/111250964267643470729',
+      handle: '111250964267643470729',
     },
   ] satisfies SocialLink[],
   copyrightYear: 2026,
