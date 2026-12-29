@@ -119,7 +119,7 @@ export function Navbar() {
         <a
           href="#top"
           style={{ fontFamily: "'Playfair Display', serif" }}
-          className="justify-self-start whitespace-nowrap rounded-full py-1 text-2xl leading-none font-medium italic tracking-[-0.01em] text-foreground transition-colors duration-300 hover:text-accent-strong md:text-[1.85rem] lg:text-[2rem]"
+          className="justify-self-start whitespace-nowrap rounded-full py-1 text-[1.35rem] leading-none font-normal italic tracking-[-0.015em] text-foreground transition-colors duration-300 hover:text-accent-strong md:text-[1.5rem]"
           aria-label={`${siteConfig.name} — Back to top`}
         >
           {siteConfig.name}
