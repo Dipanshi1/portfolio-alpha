@@ -79,6 +79,11 @@ export interface EducationItem {
 export interface TrainingItem {
   name: string
   issuer: string
+  program?: string
+  period?: string
+  issued?: string
+  certificateId?: string
+  certificateUrl?: string
   detail: string
 }
 
@@ -331,31 +336,8 @@ export const caseStudiesData = {
       repoUrl: 'https://github.com/Dipanshi1/ai_chatbot_system',
     },
     {
-      id: 'arbiter',
-      index: '03',
-      client: 'Arbiter',
-      industry: 'Backend · Research Engineering',
-      title: 'Exploring cost-aware and quality-aware compute allocation across multiple LLMs',
-      summary:
-        'A backend and research engineering project focused on multi-LLM routing policies and reproducible evaluation infrastructure.',
-      problem:
-        'Routing every request to a single large model increases compute cost unnecessarily, while ad-hoc routing lacks the visibility needed to reason about quality and consistency.',
-      built:
-        'Implemented routing policies along with evaluation infrastructure, telemetry collection, deterministic replay support, and automated testing to inspect system behavior systematically.',
-      result:
-        'Established a reproducible engineering testbed for evaluating how different routing strategies balance cost and quality across multiple language models.',
-      highlights: [
-        { label: 'Routing', value: 'Cost-aware & quality-aware policies' },
-        { label: 'Observability', value: 'Telemetry & deterministic replay' },
-        { label: 'Quality', value: 'Evaluation & automated testing suite' },
-      ],
-      stack: ['Python', 'LLM Evaluation', 'Routing', 'Testing Infrastructure'],
-      accentHue: 265,
-      repoUrl: 'https://github.com/Dipanshi1/arbiter',
-    },
-    {
       id: 'student-management-api',
-      index: '04',
+      index: '03',
       client: 'Student Management API',
       industry: 'Backend Fundamentals',
       title: 'Independently implemented REST API grounded in backend engineering fundamentals',
@@ -375,6 +357,29 @@ export const caseStudiesData = {
       stack: ['Python', 'FastAPI', 'REST APIs', 'SQLite'],
       accentHue: 210,
       repoUrl: 'https://github.com/Dipanshi1/student-management-api',
+    },
+    {
+      id: 'arbiter',
+      index: '04',
+      client: 'Arbiter',
+      industry: 'Backend · Research Engineering',
+      title: 'Exploring cost-aware and quality-aware compute allocation across multiple LLMs',
+      summary:
+        'A backend and research engineering project focused on multi-LLM routing policies and reproducible evaluation infrastructure.',
+      problem:
+        'Routing every request to a single large model increases compute cost unnecessarily, while ad-hoc routing lacks the visibility needed to reason about quality and consistency.',
+      built:
+        'Implemented routing policies along with evaluation infrastructure, telemetry collection, deterministic replay support, and automated testing to inspect system behavior systematically.',
+      result:
+        'Established a reproducible engineering testbed for evaluating how different routing strategies balance cost and quality across multiple language models.',
+      highlights: [
+        { label: 'Routing', value: 'Cost-aware & quality-aware policies' },
+        { label: 'Observability', value: 'Telemetry & deterministic replay' },
+        { label: 'Quality', value: 'Evaluation & automated testing suite' },
+      ],
+      stack: ['Python', 'LLM Evaluation', 'Routing', 'Testing Infrastructure'],
+      accentHue: 265,
+      repoUrl: 'https://github.com/Dipanshi1/arbiter',
     },
   ] satisfies CaseStudy[],
 }
@@ -482,6 +487,12 @@ export const backgroundData = {
     {
       name: 'Project-Based Training',
       issuer: 'HCLTech–NASSCOM',
+      program: 'AI-Powered Chatbot for University Student Support',
+      period: 'Sep 2, 2026 – Nov 30, 2026',
+      issued: 'Nov 23, 2026',
+      certificateId: 'HCL-ABES-00659',
+      certificateUrl:
+        'https://drive.google.com/file/d/180hBMXF-7CCy1xQiYdZu8FPlyaonkQWx/view?usp=sharing',
       detail: 'Hands-on training centered around applied software and project execution.',
     },
   ] satisfies TrainingItem[],
