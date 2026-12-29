@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
 import { Award, Briefcase, GraduationCap } from 'lucide-react'
 import { backgroundData } from '@/data/portfolioData'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
 export function Background() {
   return (
@@ -16,8 +15,8 @@ export function Background() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.52, ease: EASE }}
+          viewport={SILK_VIEWPORT}
+          transition={{ duration: 0.64, ease: SILK_EASE }}
           className="max-w-2xl"
         >
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
@@ -39,9 +38,9 @@ export function Background() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className="glass-panel rounded-3xl p-6 sm:p-7 lg:col-span-7"
+            viewport={SILK_VIEWPORT}
+            transition={{ duration: 0.64, ease: SILK_EASE }}
+            className="glass-panel glass-interactive spotlight-card rounded-3xl p-6 sm:p-7 lg:col-span-7"
           >
             <div className="flex items-center gap-2.5 border-b border-border pb-4">
               <Briefcase className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -70,9 +69,9 @@ export function Background() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
-              className="glass-panel rounded-3xl p-6"
+              viewport={SILK_VIEWPORT}
+              transition={{ duration: 0.62, delay: 0.08, ease: SILK_EASE }}
+              className="glass-panel glass-interactive spotlight-card rounded-3xl p-6"
             >
               <div className="flex items-center gap-2.5 border-b border-border pb-3.5">
                 <GraduationCap className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -99,9 +98,9 @@ export function Background() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
-              className="glass-panel rounded-3xl p-6"
+              viewport={SILK_VIEWPORT}
+              transition={{ duration: 0.62, delay: 0.14, ease: SILK_EASE }}
+              className="glass-panel glass-interactive spotlight-card rounded-3xl p-6"
             >
               <div className="flex items-center gap-2.5 border-b border-border pb-3.5">
                 <Award className="h-4 w-4 text-accent" aria-hidden="true" />

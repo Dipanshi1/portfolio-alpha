@@ -2,8 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { footerData, navLinks, siteConfig } from '@/data/portfolioData'
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
 export function Footer() {
   const { copied, copy } = useCopyToClipboard()
@@ -12,16 +11,16 @@ export function Footer() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 px-4 pt-12 pb-10 sm:px-6 md:pt-16 md:pb-12"
+      className="relative z-10 scroll-mt-24 px-4 pt-12 pb-10 sm:px-6 md:pt-16 md:pb-12"
     >
       <div className="mx-auto max-w-6xl">
         {/* High-Contrast Closing CTA Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="glass-panel-solid relative overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-12 sm:py-16"
+          viewport={SILK_VIEWPORT}
+          transition={{ duration: 0.68, ease: SILK_EASE }}
+          className="glass-panel-solid spotlight-card relative overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-12 sm:py-16"
         >
           <div
             aria-hidden="true"

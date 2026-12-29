@@ -8,12 +8,15 @@ import { HowIWork } from '@/components/HowIWork'
 import { ToolsStrip } from '@/components/ToolsStrip'
 import { Background } from '@/components/Background'
 import { Footer } from '@/components/Footer'
+import { useGlobalSpotlight } from '@/hooks/useGlobalSpotlight'
 
 export const Route = createFileRoute('/')({
   component: LandingPage,
 })
 
 function LandingPage() {
+  useGlobalSpotlight()
+
   return (
     <div className="relative min-h-svh overflow-x-clip bg-background text-foreground">
       <CanvasSpotlight />

@@ -2,8 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { Check } from 'lucide-react'
 import { processData } from '@/data/portfolioData'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
 export function HowIWork() {
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -13,8 +12,8 @@ export function HowIWork() {
   })
 
   const lineScaleY = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
+    stiffness: 120,
+    damping: 28,
     restDelta: 0.001,
   })
 
@@ -30,8 +29,8 @@ export function HowIWork() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.52, ease: EASE }}
+            viewport={SILK_VIEWPORT}
+            transition={{ duration: 0.64, ease: SILK_EASE }}
             className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
           >
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
@@ -70,8 +69,8 @@ export function HowIWork() {
                   key={stage.step}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.48, delay: index * 0.08, ease: EASE }}
+                  viewport={SILK_VIEWPORT}
+                  transition={{ duration: 0.62, delay: index * 0.09, ease: SILK_EASE }}
                   className="relative pl-12 sm:pl-16"
                 >
                   {/* Step Node */}
@@ -83,7 +82,7 @@ export function HowIWork() {
                   </span>
 
                   {/* Stage Card */}
-                  <div className="glass-panel glass-interactive rounded-3xl p-6 sm:p-7">
+                  <div className="glass-panel glass-interactive spotlight-card rounded-3xl p-6 sm:p-7">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-editorial text-[1.9rem] leading-none text-foreground">
                         {stage.title}

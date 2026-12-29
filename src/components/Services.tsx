@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { servicesData } from '@/data/portfolioData'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
 export function Services() {
   return (
@@ -16,8 +15,8 @@ export function Services() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.52, ease: EASE }}
+          viewport={SILK_VIEWPORT}
+          transition={{ duration: 0.64, ease: SILK_EASE }}
           className="max-w-2xl"
         >
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
@@ -40,9 +39,9 @@ export function Services() {
               key={service.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: EASE }}
-              className="glass-panel glass-interactive flex h-full flex-col rounded-3xl p-6 sm:p-7"
+              viewport={SILK_VIEWPORT}
+              transition={{ duration: 0.62, delay: index * 0.08, ease: SILK_EASE }}
+              className="glass-panel glass-interactive spotlight-card flex h-full flex-col rounded-3xl p-6 sm:p-7"
             >
               <div className="flex items-center justify-between border-b border-border pb-4">
                 <span className="font-mono text-xs font-medium tracking-wider text-accent tabular-nums">

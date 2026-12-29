@@ -1,18 +1,17 @@
 import { motion } from 'framer-motion'
 import { toolsData } from '@/data/portfolioData'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
 export function ToolsStrip() {
   return (
     <section aria-labelledby="tools-heading" className="relative z-10 px-4 py-14 sm:px-6 md:py-16">
       <div className="mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.48, ease: EASE }}
-          className="glass-panel rounded-3xl px-6 py-7 sm:px-8 sm:py-8"
+          viewport={SILK_VIEWPORT}
+          transition={{ duration: 0.64, ease: SILK_EASE }}
+          className="glass-panel spotlight-card rounded-3xl px-6 py-7 sm:px-8 sm:py-8"
         >
           <div className="flex flex-col justify-between gap-2 border-b border-border pb-5 sm:flex-row sm:items-end">
             <div>
@@ -27,10 +26,14 @@ export function ToolsStrip() {
           </div>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {toolsData.groups.map((group) => (
-              <div
+            {toolsData.groups.map((group, index) => (
+              <motion.div
                 key={group.category}
-                className="rounded-2xl border border-border/80 bg-white/[0.02] p-4"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={SILK_VIEWPORT}
+                transition={{ duration: 0.56, delay: index * 0.06, ease: SILK_EASE }}
+                className="spotlight-card rounded-2xl border border-border/80 bg-white/[0.02] p-4 transition-colors duration-300 hover:border-border-strong"
               >
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                   {group.category}
@@ -45,7 +48,7 @@ export function ToolsStrip() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>

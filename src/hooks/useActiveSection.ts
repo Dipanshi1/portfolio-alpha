@@ -39,6 +39,14 @@ export function useActiveSection(sectionIds: string[]) {
     const handleScroll = () => {
       if (window.scrollY < 180) {
         setActiveId('')
+        return
+      }
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48
+      if (nearBottom) {
+        const lastId = sectionIds[sectionIds.length - 1]
+        if (lastId) setActiveId(lastId)
       }
     }
 

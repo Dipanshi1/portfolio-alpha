@@ -2,8 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { caseStudiesData, type CaseStudy } from '@/data/portfolioData'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
 interface CaseStudyCardProps {
   study: CaseStudy
@@ -35,9 +34,9 @@ function CaseStudyCard({ study, index, total }: CaseStudyCardProps) {
         style={{ scale, transformOrigin: 'top center' }}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.52, ease: EASE }}
-        className="glass-panel-solid relative overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-10"
+        viewport={SILK_VIEWPORT}
+        transition={{ duration: 0.68, ease: SILK_EASE }}
+        className="glass-panel-solid spotlight-card relative overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-10"
       >
         {/* Subtle per-project tinted rim glow */}
         <div
@@ -128,7 +127,7 @@ function CaseStudyCard({ study, index, total }: CaseStudyCardProps) {
           {/* Right: Project Highlights & Stack */}
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             {/* Key Technical Highlights */}
-            <div className="rounded-2xl border border-border bg-background/70 p-5">
+            <div className="spotlight-card rounded-2xl border border-border bg-background/70 p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
                 Project highlights
               </p>
@@ -180,8 +179,8 @@ export function SelectedWork() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.52, ease: EASE }}
+          viewport={SILK_VIEWPORT}
+          transition={{ duration: 0.64, ease: SILK_EASE }}
           className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
         >
           <div className="max-w-2xl">

@@ -131,6 +131,7 @@ export const navLinks: NavLinkItem[] = [
   { label: 'Work', href: '#work', id: 'work' },
   { label: 'Process', href: '#process', id: 'process' },
   { label: 'Background', href: '#background', id: 'background' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
 ]
 
 export const heroData = {
