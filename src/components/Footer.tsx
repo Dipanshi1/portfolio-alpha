@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
-import { footerData, navLinks, siteConfig } from '@/data/portfolioData'
+import { footerData, siteConfig } from '@/data/portfolioData'
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
@@ -81,40 +81,33 @@ export function Footer() {
         </motion.div>
 
         {/* Bottom Metadata Row */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-border pt-7 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-border pt-7 md:flex-row md:items-center">
           <div>
-            <p className="text-sm font-medium text-foreground">{siteConfig.name}</p>
-            <p className="mt-0.5 text-xs text-subtle">
+            <p
+              style={{ fontFamily: "'Playfair Display', serif" }}
+              className="text-3xl leading-none font-medium italic tracking-[-0.015em] text-foreground md:text-4xl"
+            >
+              {siteConfig.name}
+            </p>
+            <p className="mt-2 text-xs text-subtle">
               {siteConfig.location} · {siteConfig.timezone}
             </p>
           </div>
 
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                className="text-xs text-muted transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <ul className="flex items-center gap-4" aria-label="Social links">
+          <ul className="flex flex-wrap items-center gap-6" aria-label="Social links">
             {siteConfig.socials.map((social) => (
               <li key={social.label}>
                 <a
                   href={social.href}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-foreground"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors duration-200 hover:text-foreground"
                 >
                   <span>{social.label}</span>
-                  <ArrowUpRight className="h-3 w-3 text-subtle" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
             ))}
