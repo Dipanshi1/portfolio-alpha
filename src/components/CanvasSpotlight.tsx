@@ -138,6 +138,18 @@ export function CanvasSpotlight() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {/* Dark forest sunbeams wallpaper layer (place file at public/images/wallpaper.jpg) */}
+      <div
+        className="absolute inset-0 bg-cover bg-no-repeat opacity-[0.32]"
+        style={{
+          backgroundImage: "url('/images/wallpaper.jpg')",
+          backgroundPosition: 'center 25%',
+        }}
+      />
+
+      {/* Dark translucent readability overlay preserving typography contrast */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/25 to-background/70" />
+
       {/* Static architectural backdrop & subtle grid (serves as fallback for touch/reduced-motion) */}
       <div className="ambient-grid absolute inset-0" />
 
