@@ -3,8 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { heroData, siteConfig } from '@/data/portfolioData'
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { SILK_EASE } from '@/lib/motion'
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null)
@@ -30,24 +29,11 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Positioning & Primary CTAs */}
         <div className="lg:col-span-7">
-          <motion.div
+          <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: EASE }}
-            className="glass-pill mb-5 inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted"
-          >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-            </span>
-            <span>{siteConfig.availability}</span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.46, delay: 0.04, ease: EASE }}
-            className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-accent"
+            transition={{ duration: 0.62, ease: SILK_EASE }}
+            className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-accent"
           >
             {heroData.eyebrow}
           </motion.p>
@@ -56,7 +42,7 @@ export function Hero() {
             id="hero-heading"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.56, delay: 0.06, ease: EASE }}
+            transition={{ duration: 0.7, delay: 0.08, ease: SILK_EASE }}
             className="font-editorial text-[clamp(2.85rem,6.2vw,5.1rem)] leading-[0.98] tracking-[-0.025em] text-foreground"
           >
             <span className="text-gradient-silver">{heroData.headlineLead}</span>{' '}
@@ -66,7 +52,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.54, delay: 0.14, ease: EASE }}
+            transition={{ duration: 0.66, delay: 0.16, ease: SILK_EASE }}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]"
           >
             {heroData.subheadline}
@@ -76,7 +62,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: EASE }}
+            transition={{ duration: 0.62, delay: 0.24, ease: SILK_EASE }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <a
@@ -133,13 +119,16 @@ export function Hero() {
           <motion.dl
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.34, ease: EASE }}
-            className="mt-10 grid max-w-lg grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-3"
+            transition={{ duration: 0.62, delay: 0.34, ease: SILK_EASE }}
+            className="mt-10 grid max-w-lg grid-cols-1 gap-3 border-t border-border pt-6 sm:grid-cols-3"
           >
             {heroData.metrics.map((metric) => (
-              <div key={metric.label}>
+              <div
+                key={metric.label}
+                className="spotlight-card rounded-2xl border border-border/70 bg-white/[0.02] px-3.5 py-3 transition-colors duration-300 hover:border-border-strong"
+              >
                 <dt className="text-[11px] font-medium text-subtle sm:text-xs">{metric.label}</dt>
-                <dd className="mt-1 font-editorial text-2xl leading-tight tracking-tight text-foreground sm:text-[1.6rem]">
+                <dd className="mt-1 font-editorial text-2xl leading-tight tracking-tight text-foreground sm:text-[1.45rem]">
                   {metric.value}
                 </dd>
               </div>
@@ -152,10 +141,10 @@ export function Hero() {
           style={{ y: diagramY, scale: diagramScale, opacity: diagramOpacity }}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
+          transition={{ duration: 0.74, delay: 0.18, ease: SILK_EASE }}
           className="lg:col-span-5"
         >
-          <div className="glass-panel relative overflow-hidden rounded-3xl p-5 sm:p-6">
+          <div className="glass-panel spotlight-card relative overflow-hidden rounded-3xl p-5 sm:p-6">
             {/* Inner ambient accent edge */}
             <div
               aria-hidden="true"
@@ -190,8 +179,8 @@ export function Hero() {
                   key={node.id}
                   initial={{ opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.45, delay: 0.28 + idx * 0.1, ease: EASE }}
-                  className="group relative flex items-start gap-3.5 rounded-2xl border border-border bg-background/55 p-3.5 transition-colors duration-200 hover:border-border-strong hover:bg-background/80"
+                  transition={{ duration: 0.58, delay: 0.28 + idx * 0.1, ease: SILK_EASE }}
+                  className="spotlight-card group relative flex items-start gap-3.5 rounded-2xl border border-border bg-background/55 p-3.5 transition-colors duration-300 hover:border-border-strong hover:bg-background/80"
                 >
                   <span
                     aria-hidden="true"
@@ -221,7 +210,7 @@ export function Hero() {
               {heroData.diagram.telemetry.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-xl border border-border/80 bg-white/[0.025] px-3 py-2 text-center"
+                  className="spotlight-card rounded-xl border border-border/80 bg-white/[0.025] px-3 py-2 text-center transition-colors duration-300 hover:border-border-strong"
                 >
                   <span className="block font-mono text-[10px] uppercase tracking-widest text-subtle">
                     {item.label}
