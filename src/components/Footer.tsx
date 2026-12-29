@@ -47,9 +47,7 @@ export function Footer() {
 
           <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={siteConfig.bookingUrl}
-              target="_blank"
-              rel="noreferrer"
+              href={`mailto:${siteConfig.email}`}
               className="group inline-flex h-12 items-center gap-2 rounded-xl bg-foreground px-6 text-sm font-medium text-background shadow-[0_14px_36px_-12px_oklch(0.86_0.08_242/0.5)] transition-all duration-200 hover:bg-accent-strong active:scale-[0.98]"
             >
               <span>{footerData.primaryCta}</span>

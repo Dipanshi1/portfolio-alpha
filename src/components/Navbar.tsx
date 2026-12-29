@@ -93,12 +93,10 @@ export function Navbar() {
         {/* Primary CTA + Mobile Trigger */}
         <div className="flex items-center gap-2">
           <a
-            href={siteConfig.bookingUrl}
-            target="_blank"
-            rel="noreferrer"
+            href={`mailto:${siteConfig.email}`}
             className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-foreground px-3.5 text-[13px] font-medium text-background transition-all duration-200 hover:bg-accent-strong active:scale-[0.98]"
           >
-            <span>Book a call</span>
+            <span>Get in touch</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 

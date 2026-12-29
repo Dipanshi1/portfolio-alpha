@@ -34,7 +34,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, ease: EASE }}
-            className="glass-pill mb-7 inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted"
+            className="glass-pill mb-5 inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted"
           >
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
@@ -42,6 +42,15 @@ export function Hero() {
             </span>
             <span>{siteConfig.availability}</span>
           </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.46, delay: 0.04, ease: EASE }}
+            className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-accent"
+          >
+            {heroData.eyebrow}
+          </motion.p>
 
           <motion.h1
             id="hero-heading"
@@ -71,9 +80,7 @@ export function Hero() {
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <a
-              href={siteConfig.bookingUrl}
-              target="_blank"
-              rel="noreferrer"
+              href={heroData.primaryCtaHref}
               className="group inline-flex h-12 items-center gap-2 rounded-xl bg-foreground px-5 text-sm font-medium text-background shadow-[0_12px_32px_-12px_oklch(0.86_0.08_242/0.45)] transition-all duration-200 hover:bg-accent-strong active:scale-[0.98]"
             >
               <span>{heroData.primaryCta}</span>
@@ -110,7 +117,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-subtle"
           >
-            <span>{heroData.responseSla}</span>
+            <span>{siteConfig.location}</span>
             <span aria-hidden="true" className="text-border-strong">
               ·
             </span>
@@ -118,21 +125,21 @@ export function Hero() {
               href={`mailto:${siteConfig.email}`}
               className="underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground"
             >
-              Open mail app
+              Open mail app ({siteConfig.email})
             </a>
           </motion.p>
 
-          {/* Compact Trust Metrics */}
+          {/* Compact Trust Pillars */}
           <motion.dl
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, delay: 0.34, ease: EASE }}
-            className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6"
+            className="mt-10 grid max-w-lg grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-3"
           >
             {heroData.metrics.map((metric) => (
               <div key={metric.label}>
                 <dt className="text-[11px] font-medium text-subtle sm:text-xs">{metric.label}</dt>
-                <dd className="mt-1 font-editorial text-2xl leading-none tracking-tight text-foreground tabular-nums sm:text-3xl">
+                <dd className="mt-1 font-editorial text-2xl leading-tight tracking-tight text-foreground sm:text-[1.6rem]">
                   {metric.value}
                 </dd>
               </div>
@@ -198,8 +205,8 @@ export function Hero() {
                       <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">
                         {node.layer}
                       </span>
-                      <span className="shrink-0 rounded-md border border-border bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-foreground tabular-nums">
-                        {node.metric}
+                      <span className="shrink-0 rounded-md border border-border bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-foreground">
+                        {node.tag}
                       </span>
                     </div>
                     <h2 className="mt-1 text-sm font-medium text-foreground">{node.title}</h2>
