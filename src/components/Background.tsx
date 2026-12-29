@@ -85,9 +85,44 @@ export function Background() {
                     key={`${item.issuer}-${item.name}`}
                     className="border-b border-border/70 pb-4 last:border-b-0 last:pb-0"
                   >
-                    <h4 className="text-base font-medium text-foreground">{item.name}</h4>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h4 className="text-base font-medium text-foreground">{item.name}</h4>
+                      {item.period && (
+                        <span className="font-mono text-[11px] text-subtle tabular-nums">
+                          {item.period}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-0.5 text-xs font-medium text-success">{item.issuer}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.detail}</p>
+                    {item.program && (
+                      <p className="mt-2 text-sm font-medium text-foreground/92">{item.program}</p>
+                    )}
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{item.detail}</p>
+                    {(item.issued || item.certificateId) && (
+                      <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-subtle">
+                        {item.issued && <span>Issued {item.issued}</span>}
+                        {item.issued && item.certificateId && (
+                          <span aria-hidden="true" className="text-border-strong">
+                            ·
+                          </span>
+                        )}
+                        {item.certificateId && <span>ID: {item.certificateId}</span>}
+                      </p>
+                    )}
+                    {item.certificateUrl && (
+                      <div className="mt-3">
+                        <a
+                          href={item.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="glass-pill glass-interactive inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium text-foreground/85 hover:text-foreground"
+                          aria-label={`Certificate for ${item.issuer} ${item.name}`}
+                        >
+                          <span>Certificate</span>
+                          <ArrowUpRight className="h-3 w-3 text-accent" aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
