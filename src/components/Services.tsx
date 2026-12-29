@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Clock } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { servicesData } from '@/data/portfolioData'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -48,9 +48,8 @@ export function Services() {
                 <span className="font-mono text-xs font-medium tracking-wider text-accent tabular-nums">
                   {service.index}
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
-                  <Clock className="h-3 w-3" aria-hidden="true" />
-                  {service.turnaround}
+                <span className="rounded-full border border-border bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-subtle">
+                  {service.tag}
                 </span>
               </div>
 
@@ -58,18 +57,18 @@ export function Services() {
                 {service.title}
               </h3>
 
-              {/* Pain Point → Fix → Outcome */}
+              {/* Problem → What I build → Outcome */}
               <div className="mt-5 flex flex-1 flex-col gap-4">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
-                    The bottleneck
+                    Problem
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-muted">{service.painPoint}</p>
                 </div>
 
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
-                    The fix
+                    What I build
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-foreground/92">{service.fix}</p>
                 </div>
@@ -77,7 +76,7 @@ export function Services() {
                 <div className="mt-auto rounded-2xl border border-border bg-white/[0.03] p-3.5">
                   <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-success">
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    After launch
+                    Outcome
                   </p>
                   <p className="mt-1 text-[13px] leading-relaxed text-foreground/90">
                     {service.outcome}

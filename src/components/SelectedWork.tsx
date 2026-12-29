@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, Quote } from 'lucide-react'
+import { ArrowUpRight, Code2 } from 'lucide-react'
 import { caseStudiesData, type CaseStudy } from '@/data/portfolioData'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -57,21 +57,39 @@ function CaseStudyCard({ study, index, total }: CaseStudyCardProps) {
             <div>
               <h3 className="text-base font-medium text-foreground">{study.client}</h3>
               <p className="font-mono text-[11px] uppercase tracking-wider text-subtle">
-                {study.industry} · {study.year}
+                {study.industry}
               </p>
             </div>
           </div>
 
-          <a
-            href={study.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="glass-pill glass-interactive inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-foreground"
-            aria-label={`View case study details for ${study.client}`}
-          >
-            <span>View preview</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          </a>
+          {(study.liveUrl || study.repoUrl) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {study.liveUrl && (
+                <a
+                  href={study.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass-pill glass-interactive inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-foreground"
+                  aria-label={`Open live demo for ${study.client}`}
+                >
+                  <span>Live demo</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                </a>
+              )}
+              {study.repoUrl && (
+                <a
+                  href={study.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass-pill glass-interactive inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-muted hover:text-foreground"
+                  aria-label={`View source code repository for ${study.client}`}
+                >
+                  <Code2 className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
+                  <span>Source code</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Main Content Grid */}
@@ -107,41 +125,27 @@ function CaseStudyCard({ study, index, total }: CaseStudyCardProps) {
             </dl>
           </div>
 
-          {/* Right: Outcome Metrics, Stack & Testimonial */}
+          {/* Right: Project Highlights & Stack */}
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-            {/* Key Metrics Frame */}
+            {/* Key Technical Highlights */}
             <div className="rounded-2xl border border-border bg-background/70 p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
-                Verified impact
+                Project highlights
               </p>
-              <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
-                {study.metrics.map((metric) => (
+              <dl className="mt-4 flex flex-col gap-4">
+                {study.highlights.map((highlight) => (
                   <div
-                    key={metric.label}
-                    className="flex items-baseline justify-between gap-3 border-b border-border/70 pb-3 last:border-b-0 last:pb-0 sm:block lg:flex"
+                    key={highlight.label}
+                    className="border-b border-border/70 pb-3 last:border-b-0 last:pb-0"
                   >
-                    <dt className="text-xs text-muted">{metric.label}</dt>
-                    <dd className="font-editorial text-3xl leading-none text-foreground tabular-nums">
-                      {metric.value}
-                    </dd>
+                    <dt className="font-mono text-[10px] uppercase tracking-wider text-subtle">
+                      {highlight.label}
+                    </dt>
+                    <dd className="mt-1 text-sm leading-snug text-foreground">{highlight.value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-
-            {/* Client Quote (when present) */}
-            {study.testimonial && (
-              <figure className="rounded-2xl border border-border bg-white/[0.025] p-5">
-                <Quote className="h-4 w-4 text-accent/75" aria-hidden="true" />
-                <blockquote className="mt-2.5 text-sm leading-relaxed text-foreground/90">
-                  “{study.testimonial.quote}”
-                </blockquote>
-                <figcaption className="mt-3 text-xs text-subtle">
-                  <span className="font-medium text-foreground/85">{study.testimonial.author}</span>{' '}
-                  · {study.testimonial.role}
-                </figcaption>
-              </figure>
-            )}
 
             {/* Stack Tags */}
             <ul
