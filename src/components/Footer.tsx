@@ -1,12 +1,9 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { footerData, siteConfig } from '@/data/portfolioData'
-import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import { SILK_EASE, SILK_VIEWPORT } from '@/lib/motion'
 
 export function Footer() {
-  const { copied, copy } = useCopyToClipboard()
-
   return (
     <footer
       id="contact"
@@ -44,7 +41,7 @@ export function Footer() {
             {footerData.subheadline}
           </p>
 
-          <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="relative mt-9 flex items-center justify-center">
             <a
               href={`mailto:${siteConfig.email}`}
               className="group inline-flex h-12 items-center gap-2 rounded-xl bg-foreground px-6 text-sm font-medium text-background shadow-[0_14px_36px_-12px_oklch(0.86_0.08_242/0.5)] transition-all duration-200 hover:bg-accent-strong active:scale-[0.98]"
@@ -55,29 +52,9 @@ export function Footer() {
                 aria-hidden="true"
               />
             </a>
-
-            <button
-              type="button"
-              onClick={() => copy(siteConfig.email)}
-              className="glass-pill glass-interactive inline-flex h-12 items-center gap-2.5 rounded-xl px-5 text-sm font-medium text-foreground active:scale-[0.98]"
-              aria-live="polite"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 text-success" aria-hidden="true" />
-                  <span>Email copied</span>
-                </>
-              ) : (
-                <>
-                  <Mail className="h-4 w-4 text-muted" aria-hidden="true" />
-                  <span>{siteConfig.email}</span>
-                  <Copy className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
-                </>
-              )}
-            </button>
           </div>
 
-          <p className="relative mt-6 text-xs text-subtle">{footerData.note}</p>
+          <p className="relative mt-6 text-xs text-subtle">{siteConfig.location}</p>
         </motion.div>
 
         {/* Bottom Metadata Row */}
